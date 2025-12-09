@@ -1,0 +1,48 @@
+// AJOUTÉ : Plugin Kotlin pour un projet Kotlin
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android' // CORRIGÉ : Ajout de l'ID du plugin Kotlin
+}
+
+android {
+    compileSdk 34 // Mis à jour pour la compatibilité
+
+    namespace 'com.example.projectcalendarapp'
+
+    defaultConfig {
+        applicationId "com.example.projectcalendarapp"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    // Configuration Kotlin nécessaire
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    // MISES À JOUR CRUCIALES : Dépendances mises à jour
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.0' // Mise à jour de la librairie Kotlin
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
